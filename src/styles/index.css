@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --brand-600: #7c3aed;
+  --brand-500: #8b5cf6;
+  --glass: rgba(255,255,255,0.04);
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 font-sans antialiased;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(circle at top left, rgba(59,130,246,0.12), transparent 24%), radial-gradient(circle at 85% 8%, rgba(168,85,247,0.14), transparent 18%), linear-gradient(180deg, #06080e 0%, #090c13 48%, #07101a 100%);
+}
+
+/* Global section spacing to increase whitespace between sections */
+section {
+  @apply py-20;
+}
+
+/* Premium card / glass surface */
+.premium-card {
+  @apply rounded-2xl border border-white/10 bg-white/10 p-6 text-slate-100 backdrop-blur-sm;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 30px 80px -40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* Floating glow utilities */
+.float-glow { filter: blur(36px); opacity: 0.9; }
+.float-glow--soft { filter: blur(56px); opacity: 0.6; }
+
+/* Button refinements */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-semibold text-white shadow-md transition-transform duration-200;
+  background-image: linear-gradient(90deg,var(--brand-600),var(--brand-500));
+  box-shadow: 0 8px 30px -12px rgba(124,58,237,0.45), 0 2px 8px rgba(0,0,0,0.4);
+}
+.btn-primary:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 18px 40px -20px rgba(124,58,237,0.5); }
+.btn-primary:active { transform: translateY(-1px); }
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border px-7 py-3 text-sm text-slate-200 transition;
+  border-color: rgba(255,255,255,0.06);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+.btn-secondary:hover { transform: translateY(-3px); border-color: rgba(139,92,246,0.5); }
+
+/* CTA accent variant */
+.btn-cta {
+  @apply inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-semibold text-white;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,0.6), 0 6px 18px rgba(124,58,237,0.18) inset;
+}
+.btn-cta:hover { transform: translateY(-4px); }
+
+/* Input refinements */
+.input-field {
+  @apply w-full rounded-2xl border px-4 py-3 text-slate-100 placeholder:text-slate-500 outline-none transition;
+  background: rgba(255,255,255,0.02);
+  border-color: rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+.input-field:focus { box-shadow: 0 6px 18px rgba(124,58,237,0.12); border-color: rgba(124,58,237,0.6); }
+
+/* Hero panel polish */
+.hero-panel {
+  @apply overflow-hidden rounded-[2rem] border p-8;
+  background: linear-gradient(180deg, rgba(10,12,16,0.6), rgba(15,17,22,0.5));
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 40px 120px -60px rgba(0,0,0,0.7), 0 10px 40px rgba(2,6,23,0.6) inset;
+}
+
+/* small glass surface variant */
+.section-surface {
+  @apply rounded-2xl p-6;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: blur(6px);
+}
+
+/* subtle motions */
+@keyframes floaty { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* hover lift */
+.hover-raise { transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s; }
+.hover-raise:hover { transform: translateY(-6px); }
+
+/* Trust logos */
+.trust-logos { @apply flex items-center justify-center gap-8 opacity-80; }
+.trust-logo { @apply flex items-center justify-center rounded-lg p-3 bg-white/10 border border-white/10; filter: grayscale(1) contrast(.85); transition: filter .2s, transform .2s; }
+.trust-logo:hover { filter: none; transform: translateY(-4px); }
